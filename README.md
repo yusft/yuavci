@@ -29,6 +29,8 @@ Kaydedilmiş bir anlık görüntüyü (başka makineden, ya da örnekler) incele
 python -m yuavci --snapshot snapshots/keylogger.json
 ```
 
+Yüksek önemli bulgu varsa çıkış kodu `1` olur; zamanlanmış görev ya da betikle düzenli tarama yapılabilir.
+
 ## Test
 
 ```bash

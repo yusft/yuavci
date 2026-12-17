@@ -48,7 +48,8 @@ def main(argv: list[str] | None = None) -> int:
     report = analyze(snapshot)
     print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2) if args.json
           else _text(report))
-    return 0
+    # Betik ve zamanlanmış görevlerde kullanılabilsin: yüksek bulgu varsa 1.
+    return 1 if any(f.severity == "high" for f in report.findings) else 0
 
 
 if __name__ == "__main__":
