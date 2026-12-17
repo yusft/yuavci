@@ -1,0 +1,12 @@
+{
+  "class": "Keyboard",
+  "upper_filters": ["kbdclass"],
+  "lower_filters": [],
+  "services": {
+    "kbdclass": {
+      "image_path": "C:\\Windows\\System32\\drivers\\kbdclass.sys",
+      "signed": "Valid",
+      "signer": "CN=Microsoft Windows, O=Microsoft Corporation"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "class": "Keyboard",
+  "upper_filters": ["kbdclass", "YuKeyKbdFilter"],
+  "lower_filters": [],
+  "services": {
+    "kbdclass": {
+      "image_path": "C:\\Windows\\System32\\drivers\\kbdclass.sys",
+      "signed": "Valid",
+      "signer": "CN=Microsoft Windows, O=Microsoft Corporation"
+    },
+    "YuKeyKbdFilter": {
+      "image_path": "C:\\Users\\Public\\kbd_filter.sys",
+      "signed": "NotSigned",
+      "signer": ""
+    }
+  }
+}
