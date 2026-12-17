@@ -1,35 +1,41 @@
 # yuavci
 
-Windows'ta klavye tuşlarını okuyan **çekirdek seviyesi keylogger'ları** avlar. Bir keylogger (ör. [YuKey](https://github.com/yusft)) kendini klavye sınıfına filtre sürücüsü olarak bağlar; bu, kayıt defterindeki `UpperFilters` listesine `kbdclass` dışında bir ad olarak düşer. yuavci bu listeyi okur, her sürücünün imzasını ve konumunu denetler, şüpheli olanı işaretler.
+Windows'ta çekirdek seviyesinde çalışan keylogger'ları arar. Bu tür keylogger'lar kendini klavye sürücüsüne "filtre" olarak bağlar; yuavci bu filtreleri listeler ve şüpheli olanları işaretler.
 
-Yalnızca okuma yapar; hiçbir sürücüyü durdurmaz veya silmez. Çekirdek analiz Python 3.10+ standart kütüphanesiyle çalışır.
+## Özellikler
 
-## Ne arar
+- Klavye sınıfının `UpperFilters` / `LowerFilters` listesini okur
+- Sürücünün dijital imzasını kontrol eder
+- Kullanıcı veya geçici klasördeki sürücüleri yakalar
+- Adında keylogger ipucu olanları işaretler
+- Sadece okur, hiçbir şeyi silmez veya durdurmaz
 
-- `UpperFilters` / `LowerFilters` içinde bilinen sürücüler (`kbdclass`, dokunmatik vb.) dışında bir giriş.
-- Sürücünün **imzasız / doğrulanamayan** olması (`Get-AuthenticodeSignature`).
-- Sürücü `.sys` dosyasının **kullanıcı/geçici klasörde** olması (sürücüler `System32\drivers` altında olmalı).
-- Ad veya yolda keylogger ipucu (`keylog`, `kbdfilter`, `yukey` …).
+## Kurulum
 
-Skor: Temiz < 15, Şüpheli 15+, Tehlikeli 40+.
+Windows ve Python 3.10 veya üstü gerekir. Harici paket kullanmaz.
+
+```bash
+git clone https://github.com/yusft/yuavci.git
+cd yuavci
+```
 
 ## Kullanım
 
-Canlı tarama (Windows; imza kontrolü için standart yetki yeter):
-
 ```bash
-python -m yuavci                       # bu makineyi tara
-python -m yuavci --save gorunto.json   # tara ve anlık görüntüyü kaydet
+python -m yuavci                                     # bu bilgisayarı tara
+python -m yuavci --snapshot snapshots/keylogger.json # örnek sonucu gör
 python -m yuavci --json
 ```
 
-Kaydedilmiş bir anlık görüntüyü (başka makineden, ya da örnekler) incele:
+Örnek çıktı:
 
-```bash
-python -m yuavci --snapshot snapshots/keylogger.json
+```
+Skor   : 100/100  ->  Tehlikeli
+[YUKSEK] İmzasız / doğrulanamayan sürücü
+[YUKSEK] Sürücü kullanıcı/geçici klasörde
 ```
 
-Yüksek önemli bulgu varsa çıkış kodu `1` olur; zamanlanmış görev ya da betikle düzenli tarama yapılabilir.
+Tehlikeli bulgu varsa çıkış kodu `1` olur.
 
 ## Test
 
@@ -37,24 +43,6 @@ Yüksek önemli bulgu varsa çıkış kodu `1` olur; zamanlanmış görev ya da 
 pip install pytest
 python -m pytest
 ```
-
-## Yapı
-
-```
-yuavci/
-  analyze.py   anlık görüntü -> bulgular (çekirdek mantık, işletim sisteminden bağımsız)
-  collect.py   canlı Windows anlık görüntüsü (winreg + PowerShell imza)
-  model.py     bulgu ve skor
-  cli.py       komut satırı
-snapshots/     temiz.json ve keylogger.json örnekleri
-tests/         pytest
-```
-
-Analiz (`analyze.py`) ile toplama (`collect.py`) ayrıdır: mantık her yerde test edilebilir, canlı toplama yalnızca Windows'ta çalışır.
-
-## Sınırlar
-
-Çekirdek klavye filtre sürücülerine bakar. Kullanıcı modunda `SetWindowsHookEx` ile çalışan basit keylogger'ları (farklı bir teknik) bu sürüm kapsamaz. İmzalı ama bilinmeyen bir üretici sürücüsü "standart dışı" olarak orta seviyede işaretlenir; kesin hüküm değildir, incelenmesi gerekir.
 
 ## Lisans
 
